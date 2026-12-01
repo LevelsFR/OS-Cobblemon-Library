@@ -8,13 +8,11 @@ A lightweight shared Cobblemon API and compatibility library for Fabric and NeoF
 
 **Author:** LevelsFR
 
-**Current source and API version:** `1.7.0` (Minecraft 1.21.1, Fabric + NeoForge).
+**Current source and API version** · `1.7.1` for Minecraft 1.21.1 on Fabric and NeoForge.
 
-**Downloads and documentation:** [GitHub releases](https://github.com/LevelsFR/OS-Cobblemon-Library/releases) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/os-cobblemon-library) · [Modrinth](https://modrinth.com/mod/os-cobblemon-library) · [Official API wiki](https://levelsfr.github.io/OS-Cobblemon-Library/).
+**Downloads and documentation** · [GitHub releases](https://github.com/LevelsFR/OS-Cobblemon-Library/releases) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/os-cobblemon-library) · [Modrinth](https://modrinth.com/mod/os-cobblemon-library) · [Official API wiki](https://levelsfr.github.io/OS-Cobblemon-Library/)
 
-This documentation targets 1.7.0. Use a matching published JAR if available, or build this version locally; download platforms may lag behind the source.
-
-**v1.7.0 highlights:** a server-local Spawn Modifier API, form-aware filtering and deterministic stacking, the `/oscl` version command, and Gradle 9.5.1. See the [v1.7.0 notes](CHANGELOG-v1.7.0.md) for verification and remaining gameplay checks.
+**1.7.1** fixes ambient battle weather at startup and lets matching moves and abilities take over with their native weather rules. See the [battle weather guide](docs/BATTLE.md).
 
 OS Cobblemon Library provides reusable helpers for Pokémon, entities, storage, events, battles, Pokédex data, natural spawn-weight modifiers and compatibility boundaries so Cobblemon mods can share a consistent integration layer across Fabric and NeoForge.
 
@@ -108,6 +106,7 @@ Individual loader builds are also available:
 Built JARs are written to:
 
 ```text
+common/build/libs/
 fabric/build/libs/
 neoforge/build/libs/
 ```
@@ -123,7 +122,7 @@ The current Minecraft compatibility line uses:
 1.21.1/main  stable releases
 ```
 
-See [docs/BRANCHING.md](docs/BRANCHING.md) for the multi-version strategy and [docs/RELEASING.md](docs/RELEASING.md) for the release process. See the [v1.7.0 notes](CHANGELOG-v1.7.0.md) and [complete version history](CHANGELOG.md).
+See [docs/BRANCHING.md](docs/BRANCHING.md) for the multi-version strategy and [docs/RELEASING.md](docs/RELEASING.md) for the release process. See the [v1.7.1 release notes](CHANGELOG-v1.7.1.md) and [complete version history](CHANGELOG.md).
 
 ## Getting started
 

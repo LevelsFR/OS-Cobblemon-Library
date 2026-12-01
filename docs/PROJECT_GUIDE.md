@@ -2,16 +2,16 @@
 
 A shared Cobblemon API and compatibility library for Fabric and NeoForge.
 
-Source snapshot: **2026-11-25**, v1.7.0 source. This guide describes the checked-out source; download pages carry the latest stable release.
+This guide describes the **1.7.1** source.
 
 ## Status and official links
 
 - [Stable source branch](https://github.com/LevelsFR/OS-Cobblemon-Library/tree/1.21.1/main) and [development branch](https://github.com/LevelsFR/OS-Cobblemon-Library/tree/1.21.1/dev).
-- [GitHub releases](https://github.com/LevelsFR/OS-Cobblemon-Library/releases) (Fabric and NeoForge JARs) and [v1.7.0 notes](../CHANGELOG-v1.7.0.md).
-- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/os-cobblemon-library) and [Modrinth](https://modrinth.com/mod/os-cobblemon-library) — distribution pages; verify that the file version matches the API you use.
-- [Official API wiki](https://levelsfr.github.io/OS-Cobblemon-Library/) — published from `site/` on the stable branch.
+- [GitHub releases](https://github.com/LevelsFR/OS-Cobblemon-Library/releases) and [v1.7.1 release notes](../CHANGELOG-v1.7.1.md).
+- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/os-cobblemon-library) and [Modrinth](https://modrinth.com/mod/os-cobblemon-library) list the published Fabric and NeoForge builds.
+- The [official API wiki](https://levelsfr.github.io/OS-Cobblemon-Library/) is published from `site/` on the stable branch.
 
-This guide targets 1.7.0. Use a matching published artifact or build the source locally. Stable source is maintained on `1.21.1/main`, development on `1.21.1/dev`.
+Stable source is maintained on `1.21.1/main`. Development is on `1.21.1/dev`.
 
 ## Features in the current source
 
@@ -27,7 +27,7 @@ This guide targets 1.7.0. Use a matching published artifact or build the source 
 
 | Component | Value |
 | --- | --- |
-| Source and API version | `1.7.0` |
+| Source and API version | `1.7.1` |
 | Gradle wrapper | `9.5.1` |
 | Minecraft baseline | `1.21.1` |
 | JDK | `21` |
@@ -58,8 +58,8 @@ The historical v1.5.2 synchronization did not create a GitHub release. See the [
 
 ## Installation and first use
 
-OS Cobblemon Library is a dependency library and does not add standalone
-gameplay content or a configuration screen. In v1.7.0, `/oscl` displays the installed library version. Install the loader JAR
+OS Cobblemon Library is a dependency library. Use `/oscl` to check the
+installed version. Install the loader JAR
 when a consuming mod declares the library as a required dependency. Match the
 loader, Minecraft, Java and Cobblemon versions listed in this guide. For an
 unreleased source build, publish it to Maven Local or use a separate test
@@ -106,6 +106,8 @@ Loader JARs are normally written under the corresponding `build/libs` directory.
 - [Matcher](POKEMON_MATCHER.md) · [Size](POKEMON_SIZE.md) · [Snapshots](POKEMON_SNAPSHOTS.md) · [Types](POKEMON_TYPES.md)
 
 ## Validation and reporting a problem
+
+The 1.7.1 battle weather bridge was exercised in GraalJS using the Fabric and NeoForge distribution JARs on dedicated servers for Cobblemon 1.8.2, 1.8.3 and 1.8.4. The [battle guide](BATTLE.md) explains the weather behavior and regression check.
 
 [Build run 45524029601](https://github.com/LevelsFR/OS-Cobblemon-Library/actions/runs/45524029601) passed on the v1.7.0 development source for all supported Cobblemon versions, including both loaders and Maven publication. NeoForge 1.8.4 startup smoke passed; full natural-spawn gameplay acceptance and equivalent Fabric runtime checks remain unverified by that run.
 

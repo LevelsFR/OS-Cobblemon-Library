@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="OS Cobblemon Library v1.7.0 documentation, installation and public API reference for Minecraft 1.21.1, Fabric, NeoForge and Cobblemon.">
+  <meta name="description" content="OS Cobblemon Library v1.7.1 documentation, installation and public API reference for Minecraft 1.21.1, Fabric, NeoForge and Cobblemon.">
   <link rel="canonical" href="https://levelsfr.github.io/OS-Cobblemon-Library/">
   <title>OS Cobblemon Library Documentation</title>
   <link rel="stylesheet" href="styles.css">
@@ -17,7 +17,7 @@
       <span class="brand-mark">OSCL</span>
       <span class="brand-copy">
         <strong>OS Cobblemon Library</strong>
-        <small>v1.7.0 API Documentation</small>
+        <small>v1.7.1 API Documentation</small>
       </span>
     </a>
 
@@ -100,7 +100,7 @@
 
       <div class="sidebar-footer">
         <strong>OS Cobblemon Library</strong>
-        <span>API documentation for library version 1.7.0</span>
+        <span>API documentation for library version 1.7.1</span>
       </div>
     </aside>
 
@@ -117,7 +117,7 @@
       <article>
         <section class="tab-panel active" id="overview" data-panel="overview">
           <div class="page-heading">
-            <span class="page-kicker">OS Cobblemon Library v1.7.0</span>
+            <span class="page-kicker">OS Cobblemon Library v1.7.1</span>
             <h1>OS Cobblemon Library</h1>
             <p class="page-description">
               A lightweight shared Cobblemon API and compatibility library for Fabric and NeoForge.
@@ -145,7 +145,7 @@
               <tr><td>Java</td><td>21</td></tr>
               <tr><td>Cobblemon</td><td>1.8.2 up to, but not including, 1.8.5</td></tr>
               <tr><td>Loaders</td><td>Fabric and NeoForge</td></tr>
-              <tr><td>Source and API version</td><td>1.7.0</td></tr>
+              <tr><td>Source and API version</td><td>1.7.1</td></tr>
             </tbody>
           </table>
 
@@ -183,7 +183,7 @@
 
           <h2>For players</h2>
           <p>Download the OS Cobblemon Library JAR matching your loader and place it in the normal <code>mods</code> folder when another mod requires it.</p>
-          <p>This guide targets OSCL 1.7.0. Check <a href="https://github.com/LevelsFR/OS-Cobblemon-Library/releases" target="_blank" rel="noopener noreferrer">GitHub releases</a>, CurseForge or Modrinth for a matching JAR. If it is not available yet, build from source. Always match the installed version to the API you use.</p>
+          <p>This guide targets OSCL 1.7.1. Check <a href="https://github.com/LevelsFR/OS-Cobblemon-Library/releases" target="_blank" rel="noopener noreferrer">GitHub releases</a>, <a href="https://www.curseforge.com/minecraft/mc-mods/os-cobblemon-library/files/all" target="_blank" rel="noopener noreferrer">CurseForge</a> or <a href="https://modrinth.com/mod/os-cobblemon-library/versions" target="_blank" rel="noopener noreferrer">Modrinth</a> for the version and loader you need.</p>
 
           <table>
             <thead><tr><th>Requirement</th><th>Value</th></tr></thead>
@@ -201,7 +201,7 @@
           </div>
 
           <h2>Build from source</h2>
-          <p>The committed Gradle 9.5.1 wrapper builds the 1.7.0 source version. Use <code>/oscl</code> in this version to display the installed version from loader metadata.</p>
+          <p>The committed Gradle 9.5.1 wrapper builds the 1.7.1 source version. Use <code>/oscl</code> to display the installed version.</p>
           <pre><code># Windows
 .\gradlew.bat build
 
@@ -218,12 +218,12 @@
           <p>The script reads the active version from <code>gradle.properties</code> and publishes the common, Fabric and NeoForge artifacts to Maven Local.</p>
 
           <h2>Gradle dependency pattern</h2>
-          <p>The following examples target 1.7.0, which is the minimum required version for the Spawn Modifier API.</p>
+          <p>The Gradle examples use 1.7.1. The loader metadata examples show the 1.7.0 minimum for the Spawn Modifier API.</p>
           <pre><code>repositories {
     mavenLocal()
 }
 
-val osCobblemonLibraryVersion = "1.7.0"
+val osCobblemonLibraryVersion = "1.7.1"
 
 dependencies {
     compileOnly(
@@ -270,7 +270,7 @@ side="BOTH"</code></pre>
           <div class="page-heading">
             <span class="page-kicker">Supported public surface</span>
             <h1>API reference</h1>
-            <p class="page-description">The documented public classes exposed by OS Cobblemon Library v1.7.0.</p>
+            <p class="page-description">The documented public classes exposed by OS Cobblemon Library v1.7.1.</p>
           </div>
 
           <h2>Pokémon</h2>
@@ -346,7 +346,7 @@ side="BOTH"</code></pre>
           <p>High-level classification: <code>WILD</code>, <code>TRAINER</code>, <code>PVP</code> or <code>OTHER</code>.</p>
 
           <h3><code>BattleWeatherInitializer</code>, <code>BattleWeatherController</code> and <code>AmbientBattleWeather</code></h3>
-          <p>Version-gated initial field weather before player entry and startup abilities, plus queued world-weather updates during an active battle. Move- or ability-controlled weather takes priority. The bridge is verified for Cobblemon <code>1.8.2+1.21.1</code> and <code>1.8.3+1.21.1</code>; a queued request does not confirm that the simulator applied it.</p>
+          <p>The bridge applies initial ambient weather before Showdown adds players and runs starting abilities. It also queues world-weather updates during an active battle. A move or ability can take control of matching ambient weather with its native source, duration and priority. The bridge supports Cobblemon <code>1.8.2+1.21.1</code>, <code>1.8.3+1.21.1</code> and <code>1.8.4+1.21.1</code>. A successful return confirms queuing. Showdown decides whether to apply the request.</p>
 
           <h2>Pokédex</h2>
           <h3><code>PokedexQueries</code></h3>
@@ -568,6 +568,14 @@ if (PokedexQueries.hasCaughtForm(player, pokemon)) {
             <p class="page-description">Release history for OS Cobblemon Library.</p>
           </div>
 
+          <h2>1.7.1 - Battle weather fixes</h2>
+          <h3>Fixes</h3>
+          <ul>
+            <li>Apply ambient battle weather before player entry and startup abilities.</li>
+            <li>Let matching moves and abilities take over with their native sources, durations, priorities and weather-extending items.</li>
+            <li>Restore weather and event context after a callback exception so turn processing and battle startup can finish.</li>
+          </ul>
+
           <h2>1.7.0 - Natural spawn modifiers and version reporting</h2>
           <h3>Added</h3>
           <ul>
@@ -588,7 +596,7 @@ if (PokedexQueries.hasCaughtForm(player, pokemon)) {
             <li>Native eligibility rules, rarity bucket choice, explicit percentage entries and Poké Snack effects.</li>
           </ul>
 
-          <p>See <a href="https://github.com/LevelsFR/OS-Cobblemon-Library/releases" target="_blank" rel="noopener noreferrer">GitHub releases</a> for binary availability and <a href="https://github.com/LevelsFR/OS-Cobblemon-Library/blob/1.21.1/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG.md</a> for the complete technical history.</p>
+          <p>See <a href="https://github.com/LevelsFR/OS-Cobblemon-Library/releases" target="_blank" rel="noopener noreferrer">GitHub releases</a> for downloads and <a href="https://github.com/LevelsFR/OS-Cobblemon-Library/blob/1.21.1/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG.md</a> for the complete history.</p>
 
            <h2>1.6.0 - CI and runtime verification hardening (2026-11-20)</h2>
           <h3>Changed</h3>

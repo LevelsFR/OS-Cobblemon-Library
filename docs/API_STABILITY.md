@@ -59,5 +59,6 @@ major library version unless they also require a breaking API change.
 
 ## Current versions
 
-This API documentation targets library version `1.7.0`. The library version is independent of the Minecraft and
-Cobblemon versions.
+The 1.7.1 weather fix keeps the public API from 1.7.0. Consumers can continue
+using the APIs available in their existing compile-time baseline. The library
+version is independent of the Minecraft and Cobblemon versions.

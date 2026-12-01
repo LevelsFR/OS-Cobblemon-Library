@@ -116,7 +116,7 @@ jobs:
           unzip -p "$NEOFORGE_JAR" META-INF/neoforge.mods.toml | grep -Fq 'logoFile="icon.png"'
           unzip -p "$NEOFORGE_JAR" META-INF/neoforge.mods.toml | grep -Fq 'A lightweight shared Cobblemon API and compatibility library'
 
-      - name: Verify NeoForge runtime integrations
+      - name: Verify NeoForge dedicated-server integrations
         if: matrix.cobblemon.version == '1.8.4'
         env:
           COBBLEMON_VERSION: ${{ matrix.cobblemon.coordinate }}
@@ -126,8 +126,8 @@ jobs:
             local loader="$1" log_file status
             log_file="$(mktemp)"
             set +e
-            timeout --signal=TERM --kill-after=15s 180s xvfb-run -a \
-              ./gradlew "-Pcobblemon_version=$COBBLEMON_VERSION" ":$loader:runClient" --no-daemon --console=plain 2>&1 | tee "$log_file"
+            timeout --signal=TERM --kill-after=15s 180s \
+              ./gradlew "-Pcobblemon_version=$COBBLEMON_VERSION" ":$loader:runServer" --no-daemon --console=plain 2>&1 | tee "$log_file"
             status=${PIPESTATUS[0]}
             set -e
 
@@ -135,6 +135,11 @@ jobs:
               echo "::error::The $loader runtime smoke exited with status $status."
               rm -f "$log_file"
               return "$status"
+            fi
+            if ! grep -Fq 'Done (' "$log_file"; then
+              echo "::error::The $loader dedicated server did not start."
+              rm -f "$log_file"
+              return 1
             fi
             if ! grep -Fq 'Installed the Cobblemon 1.8.2–1.8.4 ambient battle weather hook' "$log_file"; then
               echo "::error::The $loader runtime did not report successful ambient-weather mixin installation."
@@ -154,6 +159,9 @@ jobs:
             rm -f "$log_file"
           }
 
+          mkdir -p neoforge/run
+          printf 'eula=true\n' > neoforge/run/eula.txt
+          printf 'server-ip=127.0.0.1\nonline-mode=false\n' > neoforge/run/server.properties
           run_mixin_smoke neoforge
 
       - name: Verify Maven publication

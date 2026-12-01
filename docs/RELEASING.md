@@ -20,7 +20,7 @@ git pull
 powershell -ExecutionPolicy Bypass -File .\scripts\publish-local.ps1
 ```
 
-Both loader builds and Maven publication must succeed. For v1.7.0, also review the [manual natural-spawn acceptance scenario](SPAWNING.md#manual-gameplay-acceptance); a successful startup smoke is not proof of gameplay behavior.
+Both loader builds and Maven Local publication must succeed. If the release changes spawn modifiers, review the [manual natural-spawn acceptance scenario](SPAWNING.md#manual-gameplay-acceptance).
 
 ## 2. Set the stable version
 
@@ -66,7 +66,10 @@ Only the final Fabric and NeoForge JARs are attached to the GitHub release.
 Verify the version embedded in both JARs matches the tag, and do not create
 another release for an already published tag.
 
-Pushing a v* tag triggers this workflow and creates a public GitHub binary release. Do not push a tag solely to mark an artifact already published on CurseForge or Modrinth; create a GitHub release only when a new binary publication is intended.
+Pushing a v* tag builds the loader JARs and stages a draft GitHub release. Compare
+the draft assets with the validated release JARs. Upload the validated JARs if
+the checksums differ, verify the draft assets, then publish the release.
+Create a GitHub release only when a new binary publication is intended.
 
 ## 5. Synchronize public documentation and distribution
 
@@ -78,11 +81,7 @@ Pushing a v* tag triggers this workflow and creates a public GitHub binary relea
 
 ## 6. Resume development
 
-After releasing library version `1.7.0`, return `1.21.1/dev` to the next snapshot version (for example):
-
-```properties
-mod_version=1.8.0-SNAPSHOT
-```
+After publishing the planned release, set `mod_version` on `1.21.1/dev` to the next planned snapshot version.
 
 Do not overwrite an already published stable version with new development
 artifacts.

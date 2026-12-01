@@ -242,11 +242,12 @@ High-level battle classification:
 `InitialBattleWeather` value. It is available on the verified Cobblemon
 `1.8.2+1.21.1`, `1.8.3+1.21.1` and `1.8.4+1.21.1` runtimes and reports whether the hook is
 ready through `isAvailable()`. Unsupported runtime versions fail closed.
+Showdown applies the baseline before player entry and startup abilities.
 
 `BattleWeatherController.queueAmbientWeather` queues one world-derived
-weather synchronization attempt during an active battle. Move- and
-ability-controlled weather takes priority; the caller should requeue the latest
-ambient state after it clears. Use
+weather synchronization attempt during an active battle. Moves and abilities
+can take over matching ambient weather with Showdown's native source and
+duration. Requeue the latest ambient state after native weather clears. Use
 `AmbientBattleWeather` for clear, rain, snow or sandstorm. The request return
 value confirms queuing, not simulator application. This bridge is verified
 for Cobblemon `1.8.2+1.21.1`, `1.8.3+1.21.1` and `1.8.4+1.21.1`.
