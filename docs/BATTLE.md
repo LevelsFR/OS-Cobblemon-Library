@@ -64,18 +64,30 @@ if (BattleWeatherInitializer.isAvailable()) {
 
 The initializer is available only with Cobblemon `1.8.2+1.21.1`, `1.8.3+1.21.1` and `1.8.4+1.21.1`, where the
 version-specific bridge is verified. It returns `false` on other versions or
-when the runtime bridge did not install. The ambient condition is applied once
-as a source-less field baseline; the simulator remains authoritative after
-startup, and the library does not reapply ambient weather after moves or
-abilities change it.
+when the runtime bridge did not install. Showdown records the source-less
+baseline before the separate player commands used by Cobblemon. The bridge
+only dispatches WeatherChange to active Pokémon after Showdown starts the
+battle. If player setup has already installed native weather, that weather
+keeps control. The initializer applies the baseline once.
 
 ## Ambient weather during battle
 
 `BattleWeatherController` can queue later world-weather changes for an active
 battle. The update is applied only while the current field weather is the
 library's ambient state or the battle has no weather. A weather effect started
-by a battle move or ability keeps priority. The caller should retry its latest
-ambient snapshot after Cobblemon reports that weather has cleared.
+by a battle move or ability keeps priority. When a move or ability requests
+the same weather as the ambient baseline, Showdown handles the transition
+through its native setter. This preserves the source, weather extenders,
+ability checks and subsequent native duplicate rules. Cloud Nine and Air Lock
+still suppress weather effects while the field condition remains set.
+
+A failed ambient update or matching native takeover restores the previous
+field and Showdown event context. Native refusals keep their normal battle
+messages. When a callback throws, the bridge logs the error and lets the
+current turn or battle startup finish without announcing the failed weather.
+
+The caller should retry its latest ambient snapshot after Cobblemon reports
+that weather has cleared. The bridge keeps no deferred ambient request.
 
 ```java
 BattleWeatherController.queueAmbientWeather(
@@ -90,6 +102,21 @@ its resulting weather record and executes the corresponding battle mechanics.
 The API is version-gated to the verified Cobblemon `1.8.2+1.21.1`, `1.8.3+1.21.1` and `1.8.4+1.21.1` runtimes and
 returns whether the request was queued; the simulator may ignore it while a
 move- or ability-controlled weather is active.
+
+### Showdown regression check
+
+Extract data/cobblemon/showdown.zip from each Cobblemon JAR, then extract that
+archive to a directory. Run this command against those directories with Node.js.
+
+```bash
+node common/src/test/js/battle-weather.cjs \
+  common/src/main/java/com/ourstory/oscobblemon/internal/mixin/GraalShowdownServiceMixin.java \
+  /path/to/showdown-1.8.2 /path/to/showdown-1.8.3 /path/to/showdown-1.8.4
+```
+
+The check compares native weather ownership, duration and source changes with
+and without a world baseline. It also exercises partial and alternative setup,
+battle isolation, interruption, callback failures and ambient resubmission.
 
 ## Battle events
 

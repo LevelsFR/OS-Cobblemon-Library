@@ -7,10 +7,8 @@ Development work normally uses snapshot versions. A release-ready commit may
 temporarily use its final version before promotion. Stable releases use the
 corresponding non-snapshot semantic version.
 
-The source version documented here is `1.7.0`, targeting Minecraft 1.21.1 and
-Cobblemon 1.8.2 through 1.8.4. A
-local Maven publication installs artifacts on this machine; it does not
-distribute them publicly.
+This checkout builds `1.7.1` for Minecraft 1.21.1 and Cobblemon 1.8.2 through
+1.8.4. Maven Local installs the artifacts for use by other projects on this machine.
 
 ## Publish locally
 
@@ -29,12 +27,12 @@ The equivalent direct Gradle task is:
 .\gradlew.bat publishAllToMavenLocal
 ```
 
-For the current source version 1.7.0, this publishes:
+For library version 1.7.1, this publishes:
 
 ```text
-com.ourstory:os-cobblemon-library-common:1.7.0
-com.ourstory:os-cobblemon-library-fabric:1.7.0
-com.ourstory:os-cobblemon-library-neoforge:1.7.0
+com.ourstory:os-cobblemon-library-common:1.7.1
+com.ourstory:os-cobblemon-library-fabric:1.7.1
+com.ourstory:os-cobblemon-library-neoforge:1.7.1
 ```
 
 The artifacts are stored in the standard Maven Local repository.
@@ -52,7 +50,7 @@ repositories {
 The shared/common module can compile against the common artifact:
 
 ```kotlin
-val osCobblemonLibraryVersion = "1.7.0"
+val osCobblemonLibraryVersion = "1.7.1"
 
 dependencies {
     compileOnly(

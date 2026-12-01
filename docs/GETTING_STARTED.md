@@ -5,9 +5,9 @@ OS Cobblemon Library.
 
 ## 1. Choose a library version
 
-This guide targets OS Cobblemon Library `1.7.0`, Minecraft 1.21.1, Java 21 and Cobblemon 1.8.2 through 1.8.4 on Fabric and NeoForge.
+This guide targets OS Cobblemon Library `1.7.1`, Minecraft 1.21.1, Java 21 and Cobblemon 1.8.2 through 1.8.4 on Fabric and NeoForge.
 
-Check [GitHub releases](https://github.com/LevelsFR/OS-Cobblemon-Library/releases), [CurseForge](https://www.curseforge.com/minecraft/mc-mods/os-cobblemon-library) or [Modrinth](https://modrinth.com/mod/os-cobblemon-library) for a matching 1.7.0 JAR. If it is not available yet, build and publish the current source locally as described below. The [Spawn Modifier API](SPAWNING.md) requires at least 1.7.0.
+Check [GitHub releases](https://github.com/LevelsFR/OS-Cobblemon-Library/releases), [CurseForge](https://www.curseforge.com/minecraft/mc-mods/os-cobblemon-library) or [Modrinth](https://modrinth.com/mod/os-cobblemon-library) for the JAR that matches your loader. The [Spawn Modifier API](SPAWNING.md) requires at least 1.7.0.
 
 ## 2. Publish a local development build
 
@@ -37,7 +37,7 @@ published artifacts.
 Compile common code against the common artifact:
 
 ```kotlin
-val osCobblemonLibraryVersion = "1.7.0" // match the installed runtime version
+val osCobblemonLibraryVersion = "1.7.1"
 
 dependencies {
     compileOnly(
@@ -74,7 +74,7 @@ required dependency in its `fabric.mod.json`:
 }
 ```
 
-Keep the rest of the consuming mod's existing dependencies alongside it. The examples target v1.7.0. Keep the Gradle dependency and loader metadata consistent, and set the minimum to the oldest OSCL version that provides all APIs used by your mod.
+Keep the rest of the consuming mod's existing dependencies alongside it. The Gradle examples use 1.7.1. The loader metadata examples show the 1.7.0 minimum for a mod using the Spawn Modifier API. Set the minimum to the oldest OSCL version that provides all APIs and fixes your mod requires.
 
 ## 6. NeoForge module
 

@@ -2,6 +2,16 @@
 
 All notable public changes to OS Cobblemon Library are documented here.
 
+## 1.7.1 - Battle weather fixes
+
+### Fixes
+
+* Fixed **ambient battle weather** so Showdown sets it before players enter and starting abilities activate.
+* Fixed **moves and abilities that match the ambient weather** so they can take over with their normal source, duration and priority, including held items that extend weather.
+* Fixed **battle interruptions after a weather error** by restoring the previous weather and event context so turns and battle startup can finish.
+
+Minecraft 1.21.1, Java 21 and Cobblemon 1.8.2 through 1.8.4 on Fabric and NeoForge. Existing public APIs remain compatible. See the [v1.7.1 release notes](CHANGELOG-v1.7.1.md).
+
 ## 1.7.0 - Natural spawn modifiers and version reporting
 
 ### Added

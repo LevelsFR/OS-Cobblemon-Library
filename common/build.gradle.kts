@@ -1,3 +1,5 @@
+import net.fabricmc.loom.util.ZipReprocessorUtil
+
 plugins {
     id("dev.architectury.loom")
     id("architectury-plugin")
@@ -34,6 +36,13 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+tasks.remapJar {
+    doLast {
+        // Architectury adds its common marker after Loom normalizes the archive.
+        ZipReprocessorUtil.reprocessZip(archiveFile.get().asFile.toPath(), true, false)
+    }
 }
 
 publishing {

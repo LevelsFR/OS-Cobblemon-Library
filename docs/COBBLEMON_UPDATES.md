@@ -30,12 +30,11 @@ detection and the initial mixin target across both loaders, and safely disables
 the bridge for unknown Cobblemon versions. It remains enabled only for the
 verified `1.8.2+1.21.1`, `1.8.3+1.21.1` and `1.8.4+1.21.1` builds.
 
-OSCL 1.7.0 pins the compile dependency to Cobblemon 1.8.4 and loader metadata allows
-`>=1.8.2 <1.8.5`. Both loaders and common regression tests are built against
-all three supported releases in CI. The NeoForge 1.8.4 ambient-weather hook has
-an automated runtime smoke; Fabric runtime injection remains unverified because
-the official-mapped development launch fails in upstream Kotlin reflection
-before the mixin target loads.
+OSCL 1.7.1 pins the compile dependency to Cobblemon 1.8.4 and loader metadata allows
+`>=1.8.2 <1.8.5`. CI builds both loaders and runs the common tests against all
+three releases. The 1.7.1 distribution JARs passed the dedicated-server Showdown
+weather regression on Fabric and NeoForge for all three releases. See the
+[battle guide](BATTLE.md) for the weather regression.
 
 OSCL 1.7 adds a natural spawn-weight integration through Cobblemon's public
 `SpawningInfluenceDetector` extension. The detector, `SpawningInfluence`,
@@ -47,7 +46,7 @@ See [the v1.7 source audit](COBBLEMON_1_7_SPAWNING_AUDIT.md).
 
 ## Cobblemon 1.8.3 (historical 1.4.1 compatibility notes)
 
-The following version pins and range describe the 1.4.1 release, not the current 1.7.0 configuration.
+The following version pins and range describe the 1.4.1 release.
 
 Library version 1.4.1 keeps compatibility with Cobblemon 1.8.2 and adds the
 verified `1.8.3+1.21.1` runtime to the initial and active battle-weather

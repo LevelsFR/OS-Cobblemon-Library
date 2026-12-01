@@ -21,10 +21,57 @@ public abstract class GraalShowdownServiceMixin {
     private static final String INSTALL_SCRIPT = """
             (() => {
               const BattleStream = require('./sim/battle-stream').BattleStream;
-              if (!BattleStream || !BattleStream.prototype ||
-                  typeof BattleStream.prototype._writeLine !== 'function') return false;
+              const Field = require('./sim/field').Field;
+              if (!BattleStream?.prototype || !Field?.prototype ||
+                  typeof BattleStream.prototype._writeLine !== 'function' ||
+                  typeof Field.prototype.setWeather !== 'function') return false;
               const prototype = BattleStream.prototype;
               if (prototype.__osclAmbientWeatherInstalled) return true;
+
+              const saveEventContext = battle => {
+                // Showdown restores its parent event only when its callbacks return.
+                const {effect, effectState, event, eventDepth} = battle;
+                return () => {
+                  battle.effect = effect;
+                  battle.effectState = effectState;
+                  battle.event = event;
+                  battle.eventDepth = eventDepth;
+                };
+              };
+
+              const nativeSetWeather = Field.prototype.setWeather;
+              Field.prototype.setWeather = function(...args) {
+                if (!this.weatherState?.osclAmbient || this.weather !== this.battle.dex.conditions.get(args[0]).id) {
+                  return nativeSetWeather.apply(this, args);
+                }
+
+                // Yield an ambient duplicate to the native setter, including its source, duration and event checks.
+                const previousWeather = this.weather;
+                const previousState = this.weatherState;
+                const battle = this.battle;
+                const logLength = battle.log.length;
+                const restoreEventContext = saveEventContext(battle);
+                this.weather = '';
+                this.weatherState = {id: ''};
+                let applied = false;
+                try {
+                  const result = nativeSetWeather.apply(this, args);
+                  applied = !!result;
+                  return result;
+                } catch (error) {
+                  battle.log.length = logLength;
+                  // A thrown error would bypass cleanup in the calling move or ability event.
+                  console.error('OSCL could not apply matching native battle weather:', error);
+                  return false;
+                } finally {
+                  if (!applied) {
+                    this.weather = previousWeather;
+                    this.weatherState = previousState;
+                    restoreEventContext();
+                  }
+                }
+              };
+
               const originalWriteLine = prototype._writeLine;
               prototype._writeLine = function(type, message) {
                 if (type !== 'osclweather') {
@@ -32,63 +79,42 @@ public abstract class GraalShowdownServiceMixin {
                 }
                 const battle = this.battle;
                 if (!battle || battle.ended || !battle.field) return;
-                const weatherId = String(message || '').trim().toLowerCase();
                 const field = battle.field;
-
-                if (!battle.started) {
-                  if (field.weather) return;
-                  const initialCondition = battle.dex.conditions.get(weatherId);
-                  if (!initialCondition || initialCondition.effectType !== 'Weather') return;
-                  const previousWeather = field.weather;
-                  const previousState = field.weatherState;
-                  const state = {id: initialCondition.id, duration: 0, osclAmbient: true};
-                  field.weather = initialCondition.id;
-                  field.weatherState = state;
-                  try {
-                    if (!battle.singleEvent('FieldStart', initialCondition, state, field, null, battle.effect)) {
-                      field.weather = previousWeather;
-                      field.weatherState = previousState;
-                      return;
-                    }
-                    battle.eachEvent('WeatherChange');
-                  } catch (error) {
-                    field.weather = previousWeather;
-                    field.weatherState = previousState;
-                  }
-                  return;
-                }
-
                 if (!field.weatherState || (field.weather && !field.weatherState.osclAmbient)) return;
-                if (weatherId === 'none') {
-                  if (!field.weather) return;
-                  field.clearWeather();
+
+                const weatherId = String(message || '').trim().toLowerCase();
+                const clearing = weatherId === 'none';
+                const condition = clearing ? null : battle.dex.conditions.get(weatherId);
+                if (clearing ? !field.weather : condition.effectType !== 'Weather' || field.weather === condition.id) {
                   return;
                 }
 
-                const condition = battle.dex.conditions.get(weatherId);
-                if (!condition || condition.effectType !== 'Weather') return;
-                if (field.weather === condition.id && field.weatherState.osclAmbient) return;
                 const previousWeather = field.weather;
                 const previousState = field.weatherState;
-                if (previousWeather) {
-                  const previousCondition = field.getWeather();
-                  if (previousCondition) {
-                    battle.singleEvent('FieldEnd', previousCondition, previousState, field);
-                  }
-                }
-                const state = {id: condition.id, duration: 0, osclAmbient: true};
-                field.weather = condition.id;
-                field.weatherState = state;
+                const logLength = battle.log.length;
+                const restoreEventContext = saveEventContext(battle);
+                let applied = false;
                 try {
-                  if (!battle.singleEvent('FieldStart', condition, state, field, null, battle.effect)) {
-                    field.weather = previousWeather;
-                    field.weatherState = previousState;
+                  if (previousWeather) {
+                    battle.singleEvent('FieldEnd', field.getWeather(), previousState, field);
+                  }
+                  field.weather = clearing ? '' : condition.id;
+                  field.weatherState = clearing ? {id: ''} : {id: condition.id, duration: 0, osclAmbient: true};
+                  if (!clearing && !battle.singleEvent('FieldStart', condition, field.weatherState, field, null, battle.effect)) {
                     return;
                   }
-                  battle.eachEvent('WeatherChange');
+                  // Showdown's event traversal requires all sides, even if none has an active Pokémon yet.
+                  if (battle.started) battle.eachEvent('WeatherChange');
+                  applied = true;
                 } catch (error) {
-                  field.weather = previousWeather;
-                  field.weatherState = previousState;
+                  console.error('OSCL could not apply ambient battle weather:', error);
+                } finally {
+                  if (!applied) {
+                    field.weather = previousWeather;
+                    field.weatherState = previousState;
+                    battle.log.length = logLength;
+                    restoreEventContext();
+                  }
                 }
               };
               Object.defineProperty(prototype, '__osclAmbientWeatherInstalled', {value: true});

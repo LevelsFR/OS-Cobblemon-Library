@@ -10,20 +10,22 @@ public final class BattleWeatherController {
     private BattleWeatherController() {
     }
 
-    /** Returns whether the Cobblemon-version-specific bridge is installed. */
+    /** {@return whether the Cobblemon-version-specific bridge is installed} */
     public static boolean isAvailable() {
         return BattleWeatherHookStatus.isAvailable();
     }
 
     /**
      * Queues one world-weather synchronization attempt for an active battle.
-     * A battle weather set by a move or ability takes priority; callers should
-     * retry the latest ambient state after Cobblemon reports that weather has
-     * cleared.
+     * A move or ability can take control of matching ambient weather using
+     * Showdown's native rules. Retry the latest ambient state after Cobblemon
+     * reports that the move- or ability-controlled weather has cleared.
      *
-     * <p>Call on the Minecraft server thread. The return value only indicates
-     * that the request was queued, not that the simulator applied it.</p>
+     * <p>Call on the Minecraft server thread. Showdown decides whether to apply
+     * the queued request.</p>
      *
+     * @param battle the active battle to update
+     * @param weather the ambient weather to queue
      * @return {@code true} when queued, or {@code false} if the hook is
      *         unavailable or the battle has not started or has ended
      */
