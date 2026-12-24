@@ -26,8 +26,12 @@ class GraalShowdownServiceMixinTest {
         MemberInfo selector = MemberInfo.parse((String) value(at, "target"), null).validate();
 
         ClassNode service = readClass("com/cobblemon/mod/common/battles/runner/graal/GraalShowdownService.class");
-        var start = service.methods.stream().filter(method -> method.name.equals("startBattle"))
-                .findFirst().orElseThrow();
+        String startBattleDescriptor = "(Lcom/cobblemon/mod/common/api/battles/model/PokemonBattle;[Ljava/lang/String;)V";
+        var startMethods = service.methods.stream()
+                .filter(method -> method.name.equals("startBattle") && method.desc.equals(startBattleDescriptor))
+                .toList();
+        assertEquals(1, startMethods.size());
+        var start = startMethods.get(0);
         int matches = 0;
         for (var instruction : start.instructions) {
             if (instruction instanceof MethodInsnNode call

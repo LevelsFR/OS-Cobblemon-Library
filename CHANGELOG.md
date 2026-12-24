@@ -10,6 +10,10 @@
 - Fixed moves and abilities that match the ambient weather so they can take over with their normal source, duration and priority, including held items that extend weather.
 - Fixed battle interruptions after a weather error by restoring the previous weather and event context so turns and battle startup can finish.
 
+### Compatibility audit addendum
+
+- Record the Cobblemon 1.8.2–1.8.4 consumer API signature audit and harden the common ASM regression to select the exact `GraalShowdownService.startBattle(PokemonBattle, String[])V` method and its unique `execute` call. No public API or runtime behavior changes.
+
 ## 1.7.0 - Natural spawn modifiers and version reporting
 
 ### Added

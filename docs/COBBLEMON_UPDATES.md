@@ -44,6 +44,53 @@ changes its start-position check to equivalent explicit early returns in
 1.8.4; the native eligibility and selection order used by OSCL are unchanged.
 See [the v1.7 source audit](COBBLEMON_1_7_SPAWNING_AUDIT.md).
 
+### OSCL 1.7.1 consumer API audit addendum
+
+A read-only source scan found these active consumers: OSWeather-x-Cobblemon,
+CatchIndicator, CobbleCapsule, CobblemonHomeStead, CobblemonLeaderboard,
+CobblemonPokeSnacksControls, CobblemonQoLSuite, CobblemonXPOverhaul, CRCORE,
+InspectMC, Rustling Spots Starfall and Rustling Spots Team Rocket. Their
+production sources do not import `com.ourstory.oscobblemon.internal`.
+OSWeather-x-Cobblemon 1.2.0 calls the public battle weather initializer,
+inspector and controller APIs (`BattleWeatherInitializer.isAvailable` and
+`setInitialWeather`, `BattleInspector.playerIds` and `actors`, and
+`BattleWeatherController.isAvailable` and `queueAmbientWeather`) plus the
+`CobblemonEventHooks` battle-start and battle-end hooks. Spawn Modifier consumer
+integrations use the public detector, influence, player UUID, spawn percentage
+and Pokémon detail boundaries below.
+
+`javap -p -s` inspection of the actual Cobblemon runtime JARs for Fabric and
+NeoForge on 1.8.2, 1.8.3 and 1.8.4 confirmed these signatures in all six JARs:
+
+```text
+GraalShowdownService.boot()V
+GraalShowdownService.startBattle(PokemonBattle, String[])V
+SpawningInfluenceDetector.getDetectors(): Set
+SpawningInfluenceDetector.detectFromInput(Spawner, SpawningZoneInput): List
+SpawningInfluenceDetector.detectFromBlock(ServerLevel, BlockPos, BlockState): List
+SpawningInfluence.affectWeight(SpawnDetail, SpawnablePosition, float): float
+PlayerSpawner.getUuid(): UUID
+SpawnDetail.getPercentage(): float
+PokemonSpawnDetail.getPokemon(): PokemonProperties
+PokemonHerdSpawnDetail.getHerdablePokemon(): List
+```
+
+The Minecraft type descriptor for `detectFromBlock` is loader-mapped. The
+same six JARs also confirm `PokemonBattle.getBattleId(): UUID`,
+`getStarted(): boolean`, `getEnded(): boolean` and
+`getShowdownMessages(): List<String>`, `BattleRegistry.getBattle(UUID):
+PokemonBattle`, `EntityBackedBattleActor.getEntity()` and the battle-event
+`getBattle(): PokemonBattle`. `getEntity()` returns the loader-mapped
+`net.minecraft.class_1309` on Fabric and `LivingEntity` on NeoForge. The
+existing CI matrix builds both loaders and runs common tests against all three
+versions; the ASM regression checks the exact `startBattle(PokemonBattle,
+String[])V` method and its single targeted `execute` call. OSWeather's
+`osweather-api-contract` is compile-only in `common`. Its available 1.2.0
+Fabric and NeoForge runtime JARs omit `com/ourstory/osweather/`, and locally
+inspected consumer runtime JARs omit `com/ourstory/oscobblemon/`. This audit
+records JAR signature and compile-matrix evidence, not a consumer runtime or
+gameplay test.
+
 ## Cobblemon 1.8.3 (historical 1.4.1 compatibility notes)
 
 The following version pins and range describe the 1.4.1 release.
